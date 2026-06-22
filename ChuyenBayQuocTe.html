@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyến bay quốc tế - Unit 1</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; text-align: center; background-color: #f0f8ff; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; }
+        .question { font-size: 1.5em; margin: 20px 0; color: #34495e; }
+        .options { display: flex; justify-content: center; gap: 10px; }
+        button { padding: 15px 25px; font-size: 1.2em; cursor: pointer; border: none; border-radius: 10px; background-color: #3498db; color: white; transition: 0.3s; }
+        button:hover { background-color: #2980b9; }
+        #feedback { font-weight: bold; margin-top: 20px; height: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Chuyến bay quốc tế</h1>
+        <div id="game">
+            <div class="question" id="q-text">Hành khách nói: "I'm from Australia"</div>
+            <div class="options">
+                <button onclick="checkAnswer('Australia')">Máy bay Australia</button>
+                <button onclick="checkAnswer('Vietnam')">Máy bay Việt Nam</button>
+                <button onclick="checkAnswer('Brazil')">Máy bay Brazil</button>
+            </div>
+            <div id="feedback"></div>
+        </div>
+    </div>
+    <script>
+        function checkAnswer(answer) {
+            const feedback = document.getElementById('feedback');
+            if (answer === 'Australia') {
+                feedback.innerHTML = "Chính xác! Hoan hô!";
+                feedback.style.color = "green";
+                setTimeout(() => alert("Bạn đã hoàn thành!"), 500);
+            } else {
+                feedback.innerHTML = "Chưa đúng, hãy thử lại nào!";
+                feedback.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
